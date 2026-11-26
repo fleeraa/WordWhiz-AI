@@ -1,0 +1,100 @@
+{
+  "animals": {
+    "easy": {
+      "words": ["bear", "deer", "tiger", "horse", "mouse", "otter", "shark", "eagle", "whale", "zebra"],
+      "hints": ["I am a familiar living creature.", "My kind has a place in a natural habitat.", "People can recognize my kind by its body or behavior."]
+    },
+    "medium": {
+      "words": ["rabbit", "turtle", "monkey", "donkey", "lizard", "jaguar", "badger", "falcon", "beaver", "parrot"],
+      "hints": ["I belong to the animal kingdom.", "My kind has a distinctive way of moving or living.", "People may learn about my kind in nature."]
+    },
+    "hard": {
+      "words": ["alligator", "crocodile", "porcupine", "chameleon", "kangaroo", "armadillo", "woodpecker", "rhinoceros", "dragonfly", "butterfly"],
+      "hints": ["I am a living creature found in nature.", "My kind has special traits that help it survive.", "Think of a creature with a recognizable shape or behavior."]
+    }
+  },
+  "food": {
+    "easy": {
+      "words": ["pear", "apple", "bread", "pizza", "pasta", "melon", "lemon", "onion", "grape", "mango"],
+      "hints": ["I am something people can eat.", "My kind may be served as part of a meal or snack.", "People may buy me fresh or prepared."]
+    },
+    "medium": {
+      "words": ["pancake", "popcorn", "oatmeal", "avocado", "chicken", "sausage", "spinach", "cupcake", "pretzel", "coconut"],
+      "hints": ["I am a food people enjoy.", "My kind can be prepared or served in different ways.", "You might find me in a kitchen, shop, or meal."]
+    },
+    "hard": {
+      "words": ["spaghetti", "blueberry", "pineapple", "strawberry", "cauliflower", "watermelon", "cranberry", "artichoke", "mozzarella", "mayonnaise"],
+      "hints": ["I belong in the world of food.", "My kind can add flavor or substance to a meal.", "People may grow, prepare, or serve me."]
+    }
+  },
+  "countries": {
+    "easy": {
+      "words": ["iran", "india", "spain", "chile", "japan", "egypt", "ghana", "nepal", "qatar", "sudan"],
+      "hints": ["I am a place shown on a world map.", "People live within my borders.", "Travelers may visit for my culture and landscapes."]
+    },
+    "medium": {
+      "words": ["austria", "germany", "nigeria", "ukraine", "iceland", "romania", "ecuador", "senegal", "belgium", "vietnam"],
+      "hints": ["I am a nation with my own place on the map.", "People associate my kind with a flag and culture.", "Travelers can visit me as a destination."]
+    },
+    "hard": {
+      "words": ["argentina", "australia", "indonesia", "singapore", "venezuela", "madagascar", "bangladesh", "kazakhstan", "philippines", "switzerland"],
+      "hints": ["I am a country in the world.", "My people, geography, and traditions give me a distinct identity.", "A map can help you find my place on Earth."]
+    }
+  },
+  "technology": {
+    "easy": {
+      "words": ["chip", "mouse", "modem", "pixel", "laser", "robot", "tablet", "server", "laptop", "router"],
+      "hints": ["I am connected to a tool or system people use.", "My kind can help people work, communicate, or solve tasks.", "You may find my kind in a home or workplace."]
+    },
+    "medium": {
+      "words": ["desktop", "network", "browser", "monitor", "keyboard", "software", "battery", "wireless", "digital", "scanner"],
+      "hints": ["I belong to the world of modern tools.", "My kind can help a person use or connect devices.", "People may interact with me while working or communicating."]
+    },
+    "hard": {
+      "words": ["processor", "computer", "firewall", "algorithm", "broadband", "transistor", "microchip", "motherboard", "satellite", "microphone"],
+      "hints": ["I am part of a technical system or device.", "My kind can help information move, compute, or be captured.", "People may rely on me when using modern technology."]
+    }
+  },
+  "sports": {
+    "easy": {
+      "words": ["golf", "ball", "yoga", "tennis", "rugby", "soccer", "hockey", "karate", "skiing", "boxing"],
+      "hints": ["I am connected to physical activity.", "People practice my kind for fun, fitness, or competition.", "Movement, skill, or equipment may be involved."]
+    },
+    "medium": {
+      "words": ["cricket", "baseball", "cycling", "running", "jogging", "fencing", "rowing", "hurdles", "bowling", "skating"],
+      "hints": ["I belong to the world of sport and exercise.", "People may train or compete in my kind of activity.", "Skill and practice can help someone improve."]
+    },
+    "hard": {
+      "words": ["basketball", "volleyball", "badminton", "gymnastics", "marathon", "wrestling", "swimming", "skateboard", "snowboarding", "pentathlon"],
+      "hints": ["I am an activity that can challenge the body.", "People may practice my kind alone or with others.", "Competition, movement, and training are often involved."]
+    }
+  },
+  "science": {
+    "easy": {
+      "words": ["atom", "cell", "moon", "star", "virus", "force", "orbit", "fossil", "planet", "magnet"],
+      "hints": ["I am something people study in science.", "My kind helps explain the natural world.", "Learners may encounter me in a science class."]
+    },
+    "medium": {
+      "words": ["gravity", "isotope", "mineral", "neutron", "nucleus", "enzyme", "oxygen", "plasma", "protein", "quantum"],
+      "hints": ["I am connected to a scientific idea or material.", "My kind helps researchers describe how nature works.", "You may hear about me in a science lesson."]
+    },
+    "hard": {
+      "words": ["radiation", "chemistry", "molecule", "telescope", "scientist", "astronomy", "lightning", "ecosystem", "wavelength", "laboratory"],
+      "hints": ["I am found in the study of science.", "My kind can help people investigate nature and the universe.", "A researcher may encounter me while exploring a scientific question."]
+    }
+  },
+  "random": {
+    "easy": {
+      "words": ["candle", "bread", "planet", "garden", "pencil", "window", "button", "ladder", "bottle", "pocket"],
+      "hints": ["I am a common noun from everyday life.", "People may see, use, eat, or study my kind.", "Think of a familiar thing rather than a person's name or brand."]
+    },
+    "medium": {
+      "words": ["mountain", "blanket", "suitcase", "diamond", "festival", "railroad", "notebook", "sunrise", "necklace", "chimney"],
+      "hints": ["I am a familiar thing, place, or event.", "People may encounter my kind in daily life or nature.", "Think of a common noun rather than a person or brand."]
+    },
+    "hard": {
+      "words": ["spaceship", "waterfall", "telescope", "adventure", "fireplace", "chocolate", "umbrella", "furniture", "building", "landscape"],
+      "hints": ["I am a common noun connected to the world around us.", "People may see, use, visit, or experience my kind.", "The answer is an everyday concept, not a name or brand."]
+    }
+  }
+}

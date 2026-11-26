@@ -1,4 +1,7 @@
-import express, { type Express } from "express";
+import express, {
+  type ErrorRequestHandler,
+  type Express,
+} from "express";
 import cors from "cors";
 import pinoHttp from "pino-http";
 import router from "./routes";
@@ -30,5 +33,12 @@ app.use(express.json());
 app.use(express.urlencoded({ extended: true }));
 
 app.use("/api", router);
+const friendlyErrorHandler: ErrorRequestHandler = (error, req, res, _next) => {
+  req.log.error({ err: error }, "Request failed");
+  res.status(500).json({
+    error: "We couldn't finish that request. Please try again.",
+  });
+};
+app.use(friendlyErrorHandler);
 
 export default app;

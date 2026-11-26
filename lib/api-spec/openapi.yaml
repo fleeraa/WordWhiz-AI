@@ -10,6 +10,14 @@ servers:
 tags:
   - name: health
     description: Health operations
+  - name: players
+    description: Player sessions and statistics
+  - name: games
+    description: WordWhiz gameplay
+  - name: leaderboard
+    description: Global scores
+  - name: aiLogs
+    description: AI evaluation logs
 paths:
   /healthz:
     get:
@@ -24,6 +32,219 @@ paths:
             application/json:
               schema:
                 $ref: "#/components/schemas/HealthStatus"
+  /players/session:
+    get:
+      operationId: getPlayerSession
+      tags: [players]
+      summary: Get the current player session
+      responses:
+        "200":
+          description: Current player
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/PlayerSession"
+        "401":
+          description: No active session
+    post:
+      operationId: createPlayerSession
+      tags: [players]
+      summary: Create or resume a player session
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              $ref: "#/components/schemas/PlayerLoginInput"
+      responses:
+        "200":
+          description: Logged-in player
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/PlayerSession"
+        "400":
+          description: Invalid username or PIN
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/ErrorResponse"
+        "401":
+          description: PIN did not match
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/ErrorResponse"
+    delete:
+      operationId: deletePlayerSession
+      tags: [players]
+      summary: End the current player session
+      responses:
+        "204":
+          description: Session ended
+  /game/start:
+    post:
+      operationId: startGame
+      tags: [games]
+      summary: Start a new word guessing game
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              $ref: "#/components/schemas/GameStartInput"
+      responses:
+        "201":
+          description: Game started without revealing the secret word
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/GameStart"
+        "401":
+          description: Sign in first
+        "503":
+          description: Word generation is temporarily unavailable
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/ErrorResponse"
+  /game/guess:
+    post:
+      operationId: submitGuess
+      tags: [games]
+      summary: Submit one guess
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              $ref: "#/components/schemas/GuessInput"
+      responses:
+        "200":
+          description: Guess result and updated game state
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/GameActionResult"
+        "400":
+          description: Invalid, repeated, or incorrect-length input
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/ErrorResponse"
+        "404":
+          description: Game not found
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/ErrorResponse"
+  /game/clue:
+    post:
+      operationId: requestExtraClue
+      tags: [games]
+      summary: Request an extra clue
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              $ref: "#/components/schemas/GameActionInput"
+      responses:
+        "200":
+          description: Extra clue
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/ClueResult"
+        "400":
+          description: Clue limit reached or game is not active
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/ErrorResponse"
+        "404":
+          description: Game not found
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/ErrorResponse"
+  /game/giveup:
+    post:
+      operationId: giveUpGame
+      tags: [games]
+      summary: End the game as a loss
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              $ref: "#/components/schemas/GameActionInput"
+      responses:
+        "200":
+          description: Game result
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/GameActionResult"
+        "404":
+          description: Game not found
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/ErrorResponse"
+  /leaderboard:
+    get:
+      operationId: getLeaderboard
+      tags: [leaderboard]
+      summary: Get top global scores
+      parameters:
+        - name: difficulty
+          in: query
+          schema:
+            $ref: "#/components/schemas/Difficulty"
+        - name: category
+          in: query
+          schema:
+            $ref: "#/components/schemas/Category"
+      responses:
+        "200":
+          description: Top ten scores
+          content:
+            application/json:
+              schema:
+                type: array
+                items:
+                  $ref: "#/components/schemas/LeaderboardRow"
+  /stats:
+    get:
+      operationId: getPlayerStats
+      tags: [players]
+      summary: Get current player's game statistics
+      responses:
+        "200":
+          description: Personal statistics
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/PlayerStats"
+        "401":
+          description: Sign in first
+  /ai-logs:
+    get:
+      operationId: getAiLogs
+      tags: [aiLogs]
+      summary: Get the latest AI evaluation logs
+      responses:
+        "200":
+          description: Latest twenty AI calls
+          content:
+            application/json:
+              schema:
+                type: array
+                items:
+                  $ref: "#/components/schemas/AiLog"
+        "401":
+          description: Sign in first
 components:
   schemas:
     HealthStatus:
@@ -33,4 +254,239 @@ components:
           type: string
       required:
         - status
+    ErrorResponse:
+      type: object
+      properties:
+        error:
+          type: string
+      required: [error]
+    Difficulty:
+      type: string
+      enum: [easy, medium, hard]
+    Category:
+      type: string
+      enum: [animals, food, countries, technology, sports, science, random]
+    PlayerLoginInput:
+      type: object
+      properties:
+        username:
+          type: string
+          minLength: 3
+          maxLength: 15
+          pattern: "^[A-Za-z0-9_]+$"
+        pin:
+          type: string
+          pattern: "^[0-9]{4}$"
+      required: [username, pin]
+    PlayerSession:
+      type: object
+      properties:
+        id:
+          type: string
+          format: uuid
+        username:
+          type: string
+        createdAt:
+          type: string
+          format: date-time
+      required: [id, username, createdAt]
+    GameStartInput:
+      type: object
+      properties:
+        difficulty:
+          $ref: "#/components/schemas/Difficulty"
+        category:
+          $ref: "#/components/schemas/Category"
+      required: [difficulty, category]
+    GameStart:
+      type: object
+      properties:
+        id:
+          type: string
+          format: uuid
+        difficulty:
+          $ref: "#/components/schemas/Difficulty"
+        category:
+          $ref: "#/components/schemas/Category"
+        wordLength:
+          type: integer
+        firstHint:
+          type: string
+        attemptsRemaining:
+          type: integer
+        startedAt:
+          type: string
+          format: date-time
+      required: [id, difficulty, category, wordLength, firstHint, attemptsRemaining, startedAt]
+    GuessInput:
+      type: object
+      properties:
+        gameId:
+          type: string
+          format: uuid
+        guess:
+          type: string
+          minLength: 1
+          maxLength: 32
+      required: [gameId, guess]
+    GameActionInput:
+      type: object
+      properties:
+        gameId:
+          type: string
+          format: uuid
+      required: [gameId]
+    ScoreBreakdown:
+      type: object
+      properties:
+        basePoints:
+          type: integer
+        wrongGuessPenalty:
+          type: integer
+        extraCluePenalty:
+          type: integer
+        timeBonus:
+          type: integer
+        finalScore:
+          type: integer
+      required: [basePoints, wrongGuessPenalty, extraCluePenalty, timeBonus, finalScore]
+    GameActionResult:
+      type: object
+      properties:
+        correct:
+          type: boolean
+        gameOver:
+          type: boolean
+        won:
+          type: ["boolean", "null"]
+        message:
+          type: string
+        attemptsRemaining:
+          type: integer
+        attemptsUsed:
+          type: integer
+        wrongGuesses:
+          type: integer
+        correctPositions:
+          type: array
+          items:
+            type: integer
+        revealedHint:
+          type: ["string", "null"]
+        liveScore:
+          type: integer
+        finalWord:
+          type: ["string", "null"]
+        breakdown:
+          oneOf:
+            - $ref: "#/components/schemas/ScoreBreakdown"
+            - type: "null"
+        personalBest:
+          type: boolean
+        feedback:
+          type: ["string", "null"]
+      required: [correct, gameOver, won, message, attemptsRemaining, attemptsUsed, wrongGuesses, correctPositions, revealedHint, liveScore, finalWord, breakdown, personalBest, feedback]
+    ClueResult:
+      type: object
+      properties:
+        clue:
+          type: string
+        cluesUsed:
+          type: integer
+        liveScore:
+          type: integer
+      required: [clue, cluesUsed, liveScore]
+    LeaderboardRow:
+      type: object
+      properties:
+        rank:
+          type: integer
+        username:
+          type: string
+        score:
+          type: integer
+        difficulty:
+          $ref: "#/components/schemas/Difficulty"
+        category:
+          $ref: "#/components/schemas/Category"
+        attemptsUsed:
+          type: integer
+        date:
+          type: string
+          format: date-time
+      required: [rank, username, score, difficulty, category, attemptsUsed, date]
+    BestDifficultyScore:
+      type: object
+      properties:
+        difficulty:
+          $ref: "#/components/schemas/Difficulty"
+        bestScore:
+          type: integer
+      required: [difficulty, bestScore]
+    RecentGame:
+      type: object
+      properties:
+        id:
+          type: string
+          format: uuid
+        category:
+          $ref: "#/components/schemas/Category"
+        difficulty:
+          $ref: "#/components/schemas/Difficulty"
+        score:
+          type: integer
+        won:
+          type: boolean
+        attemptsUsed:
+          type: integer
+        date:
+          type: string
+          format: date-time
+      required: [id, category, difficulty, score, won, attemptsUsed, date]
+    PlayerStats:
+      type: object
+      properties:
+        gamesPlayed:
+          type: integer
+        wins:
+          type: integer
+        winRate:
+          type: number
+        bestScore:
+          type: integer
+        averageScore:
+          type: number
+        bestByDifficulty:
+          type: array
+          items:
+            $ref: "#/components/schemas/BestDifficultyScore"
+        recentGames:
+          type: array
+          items:
+            $ref: "#/components/schemas/RecentGame"
+      required: [gamesPlayed, wins, winRate, bestScore, averageScore, bestByDifficulty, recentGames]
+    AiLog:
+      type: object
+      properties:
+        id:
+          type: string
+          format: uuid
+        time:
+          type: string
+          format: date-time
+        type:
+          type: string
+          enum: [word, clue, feedback]
+        prompt:
+          type: string
+        rawResponse:
+          type: string
+        validationPassed:
+          type: boolean
+        validationNote:
+          type: string
+        source:
+          type: string
+          enum: [gemini, fallback]
+      required: [id, time, type, prompt, rawResponse, validationPassed, validationNote, source]
 

@@ -1,0 +1,28 @@
+kind = "web"
+previewPath = "/"
+title = "WordWhiz AI"
+description = "A single-player word guessing game with Gemini-generated words, hints, personal stats, and global leaderboards."
+version = "1.0.0"
+id = "artifacts/wordwhiz-ai"
+router = "path"
+
+[[services]]
+name = "web"
+paths = [ "/" ]
+localPort = 24473
+
+[services.development]
+run = "pnpm --filter @workspace/wordwhiz-ai run dev"
+
+[services.production]
+build = [ "pnpm", "--filter", "@workspace/wordwhiz-ai", "run", "build" ]
+serve = "static"
+publicDir = "artifacts/wordwhiz-ai/dist/public"
+
+[[services.production.rewrites]]
+from = "/*"
+to = "/index.html"
+
+[services.env]
+PORT = "24473"
+BASE_PATH = "/"
